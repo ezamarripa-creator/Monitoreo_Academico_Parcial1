@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entregas Planeación Académica 2026A – COBAED</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* =============================================
+       SISTEMA DE TOKENS
+       ============================================= */
+    :root {
+      --negro:       #1A1A1A;
+      --negro-suave: #2D2D2D;
+      --blanco:      #FAFAFA;
+      --gris-400:    #9CA3AF;
+      --gris-600:    #6B7280;
+      --gris-100:    #F3F4F6;
+      --beige:       #F5F0E8;
+      --beige-osc:   #EDE5D8;
+      --tierra:      #8B7355;
+      --tierra-osc:  #6B5840;
+      --azul:        #2C4A6E;
+      --azul-claro:  #3B5F8A;
+      --crema:       #FEFCF7;
+      --verde:       #2D6A4F;
+      --rojo:        #9B2335;
+      --amarillo:    #B45309;
+
+      --radio:       6px;
+      --radio-lg:    12px;
+      --sombra:      0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.08);
+      --sombra-lg:   0 4px 16px rgba(0,0,0,0.12);
+      --transicion:  0.2s ease;
+    }
+
+    /* =============================================
+       RESET Y BASE
+       ============================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--crema);
+      color: var(--negro);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    /* =============================================
+       HEADER INSTITUCIONAL
+       ============================================= */
+    .site-header {
+      background: var(--negro);
+      color: var(--blanco);
+      position: relative;
+      overflow: hidden;
+    }
+    .site-header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 60px,
+        rgba(255,255,255,0.015) 60px,
+        rgba(255,255,255,0.015) 61px
+      );
+      pointer-events: none;
+    }
+    .header-stripe {
+      height: 5px;
+      background: linear-gradient(90deg, var(--tierra), var(--azul), var(--tierra));
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 24px 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .header-logo-block {
+      flex-shrink: 0;
+      width: 52px;
+      height: 52px;
+      background: var(--tierra);
+      border-radius: var(--radio);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--blanco);
+      letter-spacing: -1px;
+    }
+    .header-text { flex: 1; }
+    .header-eyebrow {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gris-400);
+      margin-bottom: 6px;
+    }
+    .header-title {
+      font-family: 'Crimson Pro', serif;
+      font-size: clamp(18px, 3vw, 26px);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--blanco);
+    }
+    .header-subtitle {
+      font-size: 12px;
+      color: var(--gris-400);
+      margin-top: 6px;
+    }
+    .header-badge {
+      flex-shrink: 0;
+      background: var(--tierra);
+      color: var(--blanco);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+      margin-top: 4px;
+    }
+    .deadline-bar {
+      background: var(--negro-suave);
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding: 10px 24px;
+    }
+    .deadline-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--gris-400);
+    }
+    .deadline-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot-green  { background: #4ADE80; }
+    .dot-red    { background: #F87171; }
+    .deadline-label { font-weight: 600; }
+    .deadline-date { color: var(--blanco); margin-left: 4px; }
+
+    /* =============================================
+       NAV TABS
+       ============================================= */
+    .nav-tabs {
+      background: var(--negro-suave);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .nav-tabs-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      padding: 0 24px;
+      gap: 2px;
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      color: var(--gris-400);
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 12px 18px;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: color var(--transicion), border-color var(--transicion);
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+    .tab-btn:hover { color: var(--blanco); }
+    .tab-btn.active {
+      color: var(--blanco);
+      border-bottom-color: var(--tierra);
+    }
+
+    /* =============================================
+       LAYOUT PRINCIPAL
+       ============================================= */
+    .main-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 24px 60px;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* =============================================
+       FORMULARIO DE ENTREGA
+       ============================================= */
+    .form-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 800px) {
+      .form-layout { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--blanco);
+      border: 1px solid var(--beige-osc);
+      border-radius: var(--radio-lg);
+      box-shadow: var(--sombra);
+      overflow: hidden;
+    }
+    .card-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--beige-osc);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card-icon {
+      width: 34px; height: 34px;
+      border-radius: var(--radio);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .card-icon.tierra { background: var(--beige); color: var(--tierra); }
+    .card-icon.azul   { background: #EBF0F8; color: var(--azul); }
+    .card-icon.verde  { background: #ECFDF5; color: var(--verde); }
+    .card-title {
+      font-family: 'Crimson Pro', serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--negro);
+    }
+    .card-body { padding: 24px; }
+
+    /* Campos del formulario */
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+    @media (max-width: 640px) {
+      .form-grid-2, .form-grid-3 { grid-template-columns: 1fr; }
+    }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group.full { grid-column: 1 / -1; }
+
+    label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--gris-600);
+    }
+    label .req { color: var(--rojo); margin-left: 2px; }
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      padding: 9px 12px;
+      border: 1.5px solid var(--beige-osc);
+      border-radius: var(--radio);
+      background: var(--crema);
+      color: var(--negro);
+      transition: border-color var(--transicion), box-shadow var(--transicion);
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--azul);
+      box-shadow: 0 0 0 3px rgba(44,74,110,0.1);
+      background: var(--blanco);
+    }
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' stroke='%236B7280' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      padding-right: 32px;
+    }
+    textarea { resize: vertical; min-height: 90px; }
+
+    /* =============================================
+       SELECTOR DE DOCUMENTOS
+       ============================================= */
+    .doc-section-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--tierra);
+      padding: 14px 0 8px;
+      border-bottom: 1px solid var(--beige-osc);
+      margin-bottom: 12px;
+    }
+    .doc-grid { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+    .doc-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1.5px solid var(--beige-osc);
+      border-radius: var(--radio);
+      cursor: pointer;
+      transition: all var(--transicion);
+      background: var(--crema);
+    }
+    .doc-item:hover { border-color: var(--azul-claro); background: var(--blanco); }
+    .doc-item.selected {
+      border-color: var(--azul);
+      background: #EBF0F8;
+    }
+    .doc-item input[type="checkbox"] {
+      width: 16px; height: 16px;
+      accent-color: var(--azul);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .doc-item-label {
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--negro);
+      pointer-events: none;
+    }
+
+    /* =============================================
+       ZONA DE SUBIDA
+       ============================================= */
+    .upload-zone {
+      border: 2px dashed var(--beige-osc);
+      border-radius: var(--radio-lg);
+      padding: 32px 20px;
+      text-align: center;
+      transition: all var(--transicion);
+      cursor: pointer;
+      background: var(--crema);
+    }
+    .upload-zone:hover, .upload-zone.drag-over {
+      border-color: var(--tierra);
+      background: var(--beige);
+    }
+    .upload-icon { font-size: 36px; margin-bottom: 10px; }
+    .upload-title {
+      font-family: 'Crimson Pro', serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--negro);
+      margin-bottom: 6px;
+    }
+    .upload-hint {
+      font-size: 12px;
+      color: var(--gris-600);
+      line-height: 1.6;
+    }
+    .upload-types {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+    .type-tag {
+      background: var(--negro);
+      color: var(--blanco);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+    #file-input { display: none; }
+
+    .files-list { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+    .file-item {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--blanco);
+      border: 1px solid var(--beige-osc);
+      border-radius: var(--radio);
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+    .file-icon { font-size: 18px; flex-shrink: 0; }
+    .file-name { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--negro); }
+    .file-size { font-size: 11px; color: var(--gris-600); white-space: nowrap; }
+    .file-remove {
+      background: none; border: none; cursor: pointer;
+      color: var(--gris-400); font-size: 16px; line-height: 1;
+      transition: color var(--transicion);
+    }
+    .file-remove:hover { color: var(--rojo); }
+
+    /* =============================================
+       SIDEBAR INFO
+       ============================================= */
+    .info-card { margin-bottom: 16px; }
+    .info-item {
+      display: flex;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--beige-osc);
+      align-items: flex-start;
+    }
+    .info-item:last-child { border-bottom: none; }
+    .info-emoji { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+    .info-text-title { font-size: 12px; font-weight: 600; color: var(--negro); }
+    .info-text-body  { font-size: 12px; color: var(--gris-600); margin-top: 2px; line-height: 1.5; }
+
+    /* Semáforo lateral */
+    .semaforo-label {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 12px; margin-bottom: 8px;
+    }
+    .s-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%; flex-shrink: 0;
+    }
+    .s-verde   { background: #22C55E; }
+    .s-amarillo{ background: #EAB308; }
+    .s-rojo    { background: #EF4444; }
+
+    /* =============================================
+       BOTÓN PRINCIPAL
+       ============================================= */
+    .btn-submit {
+      width: 100%;
+      background: var(--negro);
+      color: var(--blanco);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 13px 24px;
+      border: none;
+      border-radius: var(--radio);
+      cursor: pointer;
+      transition: background var(--transicion), transform 0.1s;
+      letter-spacing: 0.3px;
+      margin-top: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-submit:hover { background: var(--negro-suave); }
+    .btn-submit:active { transform: scale(0.99); }
+    .btn-submit:disabled { background: var(--gris-600); cursor: not-allowed; }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--negro);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 20px;
+      border: 1.5px solid var(--beige-osc);
+      border-radius: var(--radio);
+      cursor: pointer;
+      transition: all var(--transicion);
+    }
+    .btn-secondary:hover { border-color: var(--negro); background: var(--gris-100); }
+
+    /* =============================================
+       MENSAJE DE ESTADO
+       ============================================= */
+    .status-msg {
+      display: none;
+      padding: 14px 18px;
+      border-radius: var(--radio);
+      font-size: 13px;
+      margin-top: 16px;
+      border-left: 4px solid;
+    }
+    .status-msg.success {
+      background: #F0FDF4;
+      border-color: #22C55E;
+      color: #166534;
+      display: block;
+    }
+    .status-msg.error {
+      background: #FEF2F2;
+      border-color: #EF4444;
+      color: #991B1B;
+      display: block;
+    }
+    .status-msg.loading {
+      background: #EBF0F8;
+      border-color: var(--azul);
+      color: var(--azul);
+      display: block;
+    }
+
+    /* =============================================
+       DASHBOARD
+       ============================================= */
+    .dash-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .kpi-card {
+      background: var(--blanco);
+      border: 1px solid var(--beige-osc);
+      border-radius: var(--radio-lg);
+      padding: 18px 20px;
+      box-shadow: var(--sombra);
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+    }
+    .kpi-card.k-negro::before  { background: var(--negro); }
+    .kpi-card.k-tierra::before { background: var(--tierra); }
+    .kpi-card.k-verde::before  { background: var(--verde); }
+    .kpi-card.k-azul::before   { background: var(--azul); }
+    .kpi-card.k-rojo::before   { background: var(--rojo); }
+    .kpi-card.k-amber::before  { background: var(--amarillo); }
+
+    .kpi-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--gris-600);
+      margin-bottom: 6px;
+    }
+    .kpi-value {
+      font-family: 'Crimson Pro', serif;
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--negro);
+    }
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--gris-600);
+      margin-top: 4px;
+    }
+
+    /* Tabla de planteles */
+    .table-wrapper { overflow-x: auto; border-radius: var(--radio-lg); box-shadow: var(--sombra); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--blanco);
+      font-size: 13px;
+    }
+    thead tr {
+      background: var(--negro);
+      color: var(--blanco);
+    }
+    thead th {
+      padding: 11px 14px;
+      text-align: left;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    tbody tr { border-bottom: 1px solid var(--beige-osc); transition: background var(--transicion); }
+    tbody tr:hover { background: var(--beige); }
+    tbody td { padding: 10px 14px; color: var(--negro); vertical-align: middle; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 20px;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+    .badge-completo  { background: #DCFCE7; color: #166534; }
+    .badge-parcial   { background: #FEF9C3; color: #713F12; }
+    .badge-pendiente { background: #FEE2E2; color: #991B1B; }
+    .badge-tiempo    { background: #DBEAFE; color: #1E40AF; }
+    .badge-fuera     { background: #FEE2E2; color: #991B1B; }
+
+    .doc-dot {
+      display: inline-block;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      margin: 1px;
+      title: attr(title);
+    }
+    .doc-dot.si  { background: #22C55E; }
+    .doc-dot.no  { background: #E5E7EB; border: 1px solid #D1D5DB; }
+
+    /* Filtros del dashboard */
+    .dash-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+    .dash-filters select, .dash-filters input {
+      font-size: 13px;
+      padding: 8px 12px;
+      max-width: 200px;
+    }
+    .dash-filters label {
+      font-size: 12px;
+      text-transform: none;
+      letter-spacing: 0;
+      font-weight: 500;
+      color: var(--gris-600);
+    }
+    .dash-section-title {
+      font-family: 'Crimson Pro', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--negro);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--beige-osc);
+    }
+    .dash-refresh-btn {
+      margin-left: auto;
+      background: var(--negro);
+      color: var(--blanco);
+      border: none;
+      border-radius: var(--radio);
+      padding: 8px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--transicion);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .dash-refresh-btn:hover { background: var(--negro-suave); }
+
+    /* =============================================
+       FOOTER
+       ============================================= */
+    footer {
+      background: var(--negro);
+      color: var(--gris-400);
+      padding: 28px 24px;
+      margin-top: 40px;
+    }
+    .footer-inner { max-width: 1100px; margin: 0 auto; }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .footer-brand {
+      font-family: 'Crimson Pro', serif;
+      font-size: 16px;
+      color: var(--blanco);
+      font-weight: 600;
+    }
+    .footer-year { font-size: 12px; }
+    .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,0.08); margin: 16px 0; }
+    .footer-aviso {
+      font-size: 10px;
+      line-height: 1.7;
+      color: var(--gris-600);
+      text-align: justify;
+    }
+    .footer-aviso strong { color: var(--gris-400); }
+
+    /* =============================================
+       SPINNER / LOADING
+       ============================================= */
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .spinner {
+      display: inline-block;
+      width: 14px; height: 14px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: var(--blanco);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+    /* =============================================
+       MODAL CONFIRMACIÓN
+       ============================================= */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--blanco);
+      border-radius: var(--radio-lg);
+      padding: 32px;
+      max-width: 460px;
+      width: 90%;
+      box-shadow: var(--sombra-lg);
+      text-align: center;
+    }
+    .modal-icon { font-size: 48px; margin-bottom: 16px; }
+    .modal-title {
+      font-family: 'Crimson Pro', serif;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .modal-body { font-size: 14px; color: var(--gris-600); margin-bottom: 24px; line-height: 1.6; }
+    .modal-actions { display: flex; gap: 10px; justify-content: center; }
+
+    /* =============================================
+       UTILIDADES
+       ============================================= */
+    .mb-16 { margin-bottom: 16px; }
+    .mb-24 { margin-bottom: 24px; }
+    .mt-16 { margin-top: 16px; }
+    .text-center { text-align: center; }
+    .text-small  { font-size: 12px; color: var(--gris-600); }
+    .divider {
+      border: none;
+      border-top: 1px solid var(--beige-osc);
+      margin: 20px 0;
+    }
+    .section-gap { margin-bottom: 24px; }
+
+    .progress-row {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 12px; margin-bottom: 8px;
+    }
+    .progress-label { width: 140px; flex-shrink: 0; color: var(--gris-600); }
+    .progress-bar-wrap {
+      flex: 1; height: 8px;
+      background: var(--gris-100);
+      border-radius: 4px; overflow: hidden;
+    }
+    .progress-bar { height: 100%; border-radius: 4px; transition: width 0.6s ease; }
+    .pb-tierra { background: var(--tierra); }
+    .pb-azul   { background: var(--azul); }
+    .pb-verde  { background: var(--verde); }
+    .progress-count { width: 30px; text-align: right; font-weight: 600; color: var(--negro); }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .header-inner { padding: 20px 16px; }
+      .main-content { padding: 20px 16px 40px; }
+      .dash-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ================================================
+     HEADER
+     ================================================ -->
+<div class="header-stripe"></div>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-logo-block">CB</div>
+    <div class="header-text">
+      <div class="header-eyebrow">Colegio de Bachilleres del Estado de Durango</div>
+      <h1 class="header-title">Entregas de Información al Departamento de Planeación Académica</h1>
+      <p class="header-subtitle">Semestre 2026A &nbsp;·&nbsp; Parcial 1 &nbsp;·&nbsp; Sistema de Recepción Documental</p>
+    </div>
+    <div class="header-badge">2026A · P1</div>
+  </div>
+  <div class="deadline-bar">
+    <div class="deadline-inner">
+      <span class="deadline-dot" id="deadline-dot"></span>
+      <span class="deadline-label">Fecha límite de entrega en tiempo:</span>
+      <span class="deadline-date" id="deadline-display">1 de julio de 2026</span>
+      <span id="deadline-status" style="margin-left:auto;"></span>
+    </div>
+  </div>
+</header>
+
+<!-- ================================================
+     NAV TABS
+     ================================================ -->
+<nav class="nav-tabs">
+  <div class="nav-tabs-inner">
+    <button class="tab-btn active" data-tab="tab-form">📤 Enviar documentos</button>
+    <button class="tab-btn" data-tab="tab-dashboard">📊 Dashboard de seguimiento</button>
+    <button class="tab-btn" data-tab="tab-resumen">📋 Resumen de captura</button>
+  </div>
+</nav>
+
+<!-- ================================================
+     CONTENIDO PRINCIPAL
+     ================================================ -->
+<main class="main-content">
+
+  <!-- ============================
+       TAB 1: FORMULARIO
+       ============================ -->
+  <div id="tab-form" class="tab-panel active">
+    <div class="form-layout">
+
+      <!-- Columna izquierda: Formulario -->
+      <div>
+        <!-- DATOS DEL PLANTEL -->
+        <div class="card mb-24">
+          <div class="card-header">
+            <div class="card-icon tierra">🏫</div>
+            <h2 class="card-title">Datos del Plantel</h2>
+          </div>
+          <div class="card-body">
+            <div class="form-grid-2 mb-16">
+              <div class="form-group">
+                <label for="plantel">Plantel <span class="req">*</span></label>
+                <select id="plantel" required>
+                  <option value="">— Selecciona tu plantel —</option>
+                  <option value="01 La Forestal">01 La Forestal</option>
+                  <option value="02 Lerdo">02 Lerdo</option>
+                  <option value="03 Fco. I. Madero">03 Fco. I. Madero</option>
+                  <option value="04 Gregorio A. García">04 Gregorio A. García</option>
+                  <option value="05 Bermejillo">05 Bermejillo</option>
+                  <option value="06 Peñón Blanco">06 Peñón Blanco</option>
+                  <option value="07 Villa Ocampo">07 Villa Ocampo</option>
+                  <option value="08 Nazas">08 Nazas</option>
+                  <option value="09 Lomas">09 Lomas</option>
+                  <option value="10 Santiago Papasquiaro">10 Santiago Papasquiaro</option>
+                  <option value="11 Tepehuanes">11 Tepehuanes</option>
+                  <option value="12 Nuevo Ideal">12 Nuevo Ideal</option>
+                  <option value="13 Tamazula">13 Tamazula</option>
+                  <option value="14 San Juan De Guadalupe">14 San Juan De Guadalupe</option>
+                  <option value="15 San Miguel De Cruces">15 San Miguel De Cruces</option>
+                  <option value="16 Tayoltita">16 Tayoltita</option>
+                  <option value="17 Mezquital">17 Mezquital</option>
+                  <option value="18 Antonio Amaro">18 Antonio Amaro</option>
+                  <option value="19 Santa Clara">19 Santa Clara</option>
+                  <option value="20 Guadalupe Victoria">20 Guadalupe Victoria</option>
+                  <option value="21 Huazamota">21 Huazamota</option>
+                  <option value="22 Santa Ma. Del Oro">22 Santa Ma. Del Oro</option>
+                  <option value="23 Coneto de Comonfort">23 Coneto de Comonfort</option>
+                  <option value="24 Simón Bolívar">24 Simón Bolívar</option>
+                  <option value="27 Vicente Guerrero">27 Vicente Guerrero</option>
+                  <option value="28 El Salto">28 El Salto</option>
+                  <option value="29 Canatlán">29 Canatlán</option>
+                  <option value="30 El Durazno">30 El Durazno</option>
+                  <option value="31 La Ciudad">31 La Ciudad</option>
+                  <option value="32 Juana Villalobos">32 Juana Villalobos</option>
+                  <option value="33 Pino Suárez">33 Pino Suárez</option>
+                  <option value="34 Villas Del Guadiana">34 Villas Del Guadiana</option>
+                  <option value="35 Gómez Palacio">35 Gómez Palacio</option>
+                  <option value="98 Mapimí">98 Mapimí</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="turno">Turno <span class="req">*</span></label>
+                <select id="turno" required>
+                  <option value="">— Selecciona —</option>
+                  <option value="Matutino">Matutino</option>
+                  <option value="Vespertino">Vespertino</option>
+                  <option value="Ambos">Ambos</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group mb-16">
+              <label for="semestre">Semestre(s) que reporta <span class="req">*</span></label>
+              <select id="semestre" required>
+                <option value="">— Selecciona —</option>
+                <option value="Primero">Primero</option>
+                <option value="Tercero">Tercero</option>
+                <option value="Quinto">Quinto</option>
+                <option value="Todos los semestres">Todos los semestres</option>
+                <option value="Dos Semestres">Dos Semestres</option>
+              </select>
+            </div>
+            <hr class="divider" />
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="responsable">Responsable <span class="req">*</span></label>
+                <input type="text" id="responsable" placeholder="Nombre completo" required />
+              </div>
+              <div class="form-group">
+                <label for="correo">Correo electrónico <span class="req">*</span></label>
+                <input type="email" id="correo" placeholder="usuario@cobaed.edu.mx" required />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DOCUMENTOS -->
+        <div class="card mb-24">
+          <div class="card-header">
+            <div class="card-icon azul">📄</div>
+            <h2 class="card-title">Documentos que reporta</h2>
+          </div>
+          <div class="card-body">
+            <p class="text-small mb-16">Selecciona el o los documentos que estás entregando en este envío.</p>
+
+            <div class="doc-section-title">PLANEACIÓN</div>
+            <div class="doc-grid">
+              <label class="doc-item">
+                <input type="checkbox" name="documentos" value="Reporte del comité PAEC" />
+                <span class="doc-item-label">Reporte del comité PAEC</span>
+              </label>
+              <label class="doc-item">
+                <input type="checkbox" name="documentos" value="Planeación del PEC (Proyecto Escolar Comunitario)" />
+                <span class="doc-item-label">Planeación del PEC (Proyecto Escolar Comunitario)</span>
+              </label>
+              <label class="doc-item">
+                <input type="checkbox" name="documentos" value="Diagnóstico Integral" />
+                <span class="doc-item-label">Diagnóstico Integral</span>
+              </label>
+            </div>
+
+            <div class="doc-section-title">EJECUCIÓN</div>
+            <div class="doc-grid">
+              <label class="doc-item">
+                <input type="checkbox" name="documentos" value="Estrategias Colegiadas del Plantel (Minuta por Reunión)" />
+                <span class="doc-item-label">Estrategias Colegiadas del Plantel (Minuta por Reunión)</span>
+              </label>
+              <label class="doc-item">
+                <input type="checkbox" name="documentos" value="Indicadores de Asistencia a la Academia del Plantel (Minutas de Reunión)" />
+                <span class="doc-item-label">Indicadores de Asistencia a la Academia del Plantel (Minutas de Reunión)</span>
+              </label>
+            </div>
+
+            <div class="doc-section-title">EVALUACIÓN</div>
+            <div class="doc-grid">
+              <label class="doc-item">
+                <input type="checkbox" name="documentos" value="Reporte de cumplimiento Docente por Parcial por Turno (MONITOREO)" />
+                <span class="doc-item-label">Reporte de cumplimiento Docente por Parcial por Turno de los indicadores del MONITOREO</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- ARCHIVOS -->
+        <div class="card mb-24">
+          <div class="card-header">
+            <div class="card-icon verde">📎</div>
+            <h2 class="card-title">Archivos adjuntos</h2>
+          </div>
+          <div class="card-body">
+            <div class="upload-zone" id="upload-zone" onclick="document.getElementById('file-input').click()">
+              <div class="upload-icon">☁️</div>
+              <div class="upload-title">Arrastra archivos aquí o haz clic para seleccionar</div>
+              <p class="upload-hint">Puedes subir múltiples archivos a la vez.<br>Tamaño máximo por archivo: 25 MB.</p>
+              <div class="upload-types">
+                <span class="type-tag">XLSX</span>
+                <span class="type-tag">PDF</span>
+                <span class="type-tag">DOCX</span>
+                <span class="type-tag">ZIP</span>
+                <span class="type-tag">JPG/PNG</span>
+              </div>
+            </div>
+            <input type="file" id="file-input" multiple
+              accept=".xlsx,.xls,.pdf,.doc,.docx,.zip,.jpg,.jpeg,.png,.gif" />
+            <div class="files-list" id="files-list"></div>
+          </div>
+        </div>
+
+        <!-- OBSERVACIONES -->
+        <div class="card mb-24">
+          <div class="card-header">
+            <div class="card-icon tierra">💬</div>
+            <h2 class="card-title">Observaciones</h2>
+          </div>
+          <div class="card-body">
+            <div class="form-group">
+              <label for="observaciones">Comentarios adicionales (opcional)</label>
+              <textarea id="observaciones" placeholder="Indica aquí cualquier aclaración sobre los documentos enviados, situaciones especiales o pendientes..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOTÓN ENVIAR -->
+        <button class="btn-submit" id="btn-submit" onclick="enviarFormulario()">
+          Enviar documentación al Departamento de Planeación
+        </button>
+        <div id="status-msg" class="status-msg"></div>
+      </div>
+
+      <!-- Columna derecha: Sidebar -->
+      <div>
+        <!-- Indicador de tiempo -->
+        <div class="card info-card mb-16">
+          <div class="card-header">
+            <div class="card-icon tierra">⏱️</div>
+            <h3 class="card-title">Estado de entrega</h3>
+          </div>
+          <div class="card-body">
+            <div id="estado-tiempo-badge" class="badge mb-16" style="font-size:13px;padding:6px 14px;"></div>
+            <div class="info-item">
+              <span class="info-emoji">📅</span>
+              <div>
+                <div class="info-text-title">Fecha límite</div>
+                <div class="info-text-body">1 de julio de 2026, 23:59 hrs.</div>
+              </div>
+            </div>
+            <div class="info-item">
+              <span class="info-emoji">🕐</span>
+              <div>
+                <div class="info-text-title">Hora actual (sistema)</div>
+                <div class="info-text-body" id="hora-actual">—</div>
+              </div>
+            </div>
+            <div class="info-item">
+              <span class="info-emoji">📝</span>
+              <div>
+                <div class="info-text-title">Tu envío se registrará como</div>
+                <div class="info-text-body" id="registro-tipo">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Semáforo de estados -->
+        <div class="card info-card mb-16">
+          <div class="card-header">
+            <div class="card-icon azul">🚦</div>
+            <h3 class="card-title">Semáforo de estados</h3>
+          </div>
+          <div class="card-body">
+            <div class="semaforo-label"><span class="s-dot s-verde"></span> <strong>Completo:</strong> Todos los documentos enviados</div>
+            <div class="semaforo-label"><span class="s-dot s-amarillo"></span> <strong>Parcial:</strong> Al menos un documento enviado</div>
+            <div class="semaforo-label"><span class="s-dot s-rojo"></span> <strong>Pendiente:</strong> Sin ningún envío registrado</div>
+          </div>
+        </div>
+
+        <!-- Guía rápida -->
+        <div class="card info-card">
+          <div class="card-header">
+            <div class="card-icon verde">ℹ️</div>
+            <h3 class="card-title">Guía rápida</h3>
+          </div>
+          <div class="card-body">
+            <div class="info-item">
+              <span class="info-emoji">1️⃣</span>
+              <div>
+                <div class="info-text-title">Selecciona tu plantel y turno</div>
+                <div class="info-text-body">Verifica que los datos correspondan al turno que estás reportando.</div>
+              </div>
+            </div>
+            <div class="info-item">
+              <span class="info-emoji">2️⃣</span>
+              <div>
+                <div class="info-text-title">Marca los documentos</div>
+                <div class="info-text-body">Selecciona exactamente los documentos que estás entregando.</div>
+              </div>
+            </div>
+            <div class="info-item">
+              <span class="info-emoji">3️⃣</span>
+              <div>
+                <div class="info-text-title">Adjunta los archivos</div>
+                <div class="info-text-body">Puedes subir Excel, PDF, Word, ZIP o imágenes.</div>
+              </div>
+            </div>
+            <div class="info-item">
+              <span class="info-emoji">4️⃣</span>
+              <div>
+                <div class="info-text-title">Envía y guarda tu comprobante</div>
+                <div class="info-text-body">Recibirás un ID de registro al confirmar el envío.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================
+       TAB 2: DASHBOARD
+       ============================ -->
+  <div id="tab-dashboard" class="tab-panel">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
+      <h2 class="dash-section-title" style="margin-bottom:0;border-bottom:none;">Dashboard de Seguimiento — 2026A Parcial 1</h2>
+      <button class="dash-refresh-btn" onclick="cargarDashboard()">
+        <span>🔄</span> Actualizar datos
+      </button>
+    </div>
+
+    <!-- KPIs -->
+    <div class="dash-kpi-grid" id="kpi-grid">
+      <div class="kpi-card k-negro">
+        <div class="kpi-label">Total planteles</div>
+        <div class="kpi-value" id="kpi-total">34</div>
+        <div class="kpi-sub">En el sistema</div>
+      </div>
+      <div class="kpi-card k-verde">
+        <div class="kpi-label">Con envío completo</div>
+        <div class="kpi-value" id="kpi-completo">—</div>
+        <div class="kpi-sub">Todos los docs entregados</div>
+      </div>
+      <div class="kpi-card k-amber">
+        <div class="kpi-label">Envío parcial</div>
+        <div class="kpi-value" id="kpi-parcial">—</div>
+        <div class="kpi-sub">Al menos 1 doc enviado</div>
+      </div>
+      <div class="kpi-card k-rojo">
+        <div class="kpi-label">Sin envío</div>
+        <div class="kpi-value" id="kpi-sin">—</div>
+        <div class="kpi-sub">Sin ningún registro</div>
+      </div>
+      <div class="kpi-card k-azul">
+        <div class="kpi-label">Enviados en tiempo</div>
+        <div class="kpi-value" id="kpi-entiempo">—</div>
+        <div class="kpi-sub">Antes del 1 jul 2026</div>
+      </div>
+      <div class="kpi-card k-tierra">
+        <div class="kpi-label">Total de envíos</div>
+        <div class="kpi-value" id="kpi-envios">—</div>
+        <div class="kpi-sub">Registros en el sistema</div>
+      </div>
+    </div>
+
+    <!-- Barras de progreso por documento -->
+    <div class="card mb-24">
+      <div class="card-header">
+        <div class="card-icon tierra">📊</div>
+        <h3 class="card-title">Avance por tipo de documento</h3>
+      </div>
+      <div class="card-body" id="barras-documentos">
+        <p class="text-small">Cargando datos...</p>
+      </div>
+    </div>
+
+    <!-- Filtros -->
+    <div class="dash-filters mb-16">
+      <label>Filtrar por estado:</label>
+      <select id="filtro-estado" onchange="filtrarTabla()">
+        <option value="">Todos</option>
+        <option value="completo">Completo</option>
+        <option value="parcial">Parcial</option>
+        <option value="pendiente">Pendiente</option>
+      </select>
+      <label>Buscar plantel:</label>
+      <input type="text" id="filtro-plantel" placeholder="Ej: Lerdo" oninput="filtrarTabla()" style="max-width:180px;" />
+    </div>
+
+    <!-- Tabla de planteles -->
+    <div class="table-wrapper">
+      <table id="tabla-planteles">
+        <thead>
+          <tr>
+            <th>Plantel</th>
+            <th>Estado</th>
+            <th>PAEC</th>
+            <th>PEC</th>
+            <th>Diagnóstico</th>
+            <th>Estrategias</th>
+            <th>Asistencia</th>
+            <th>Monitoreo</th>
+            <th>Último envío</th>
+            <th>Tiempo</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-body">
+          <tr><td colspan="10" class="text-center text-small" style="padding:32px;">Haz clic en "Actualizar datos" para cargar la información.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ============================
+       TAB 3: RESUMEN DE CAPTURA
+       ============================ -->
+  <div id="tab-resumen" class="tab-panel">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
+      <h2 class="dash-section-title" style="margin-bottom:0;border-bottom:none;">Resumen de Captura — 2026A Parcial 1</h2>
+      <button class="dash-refresh-btn" onclick="cargarResumen()">
+        <span>🔄</span> Actualizar
+      </button>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;" id="resumen-grid">
+      <p class="text-small">Haz clic en "Actualizar" para cargar el resumen.</p>
+    </div>
+  </div>
+
+</main>
+
+<!-- ================================================
+     MODAL DE CONFIRMACIÓN
+     ================================================ -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <div class="modal-icon" id="modal-icon">✅</div>
+    <div class="modal-title" id="modal-title">¡Envío registrado!</div>
+    <div class="modal-body" id="modal-body">Tu documentación ha sido recibida y registrada en el sistema de Planeación Académica.</div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="cerrarModal()">Cerrar</button>
+      <button class="btn-submit" style="width:auto;padding:10px 24px;" onclick="nuevoEnvio()">Nuevo envío</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================
+     FOOTER
+     ================================================ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <span class="footer-brand">COBAED · Departamento de Planeación Académica</span>
+      <span class="footer-year">Sistema de Recepción Documental 2026A</span>
+    </div>
+    <hr class="footer-divider" />
+    <p class="footer-aviso">
+      <strong>AVISO DE CONFIDENCIALIDAD:</strong> De conformidad con lo establecido en el inciso a del artículo 57 del "Acuerdo por el que se emiten las políticas y disposiciones para impulsar el uso y aprovechamiento de la informática, el gobierno digital, las tecnologías de la información y comunicación, y la seguridad de la información en la Administración Pública Federal", se informa que este mensaje y los datos adjuntos son para uso exclusivo de la persona o entidad a la que expresamente ha sido enviada, el cual puede contener información que por su naturaleza deba ser considerada como CONFIDENCIAL o RESERVADA, en términos de lo dispuesto en la Ley General de Transparencia y Acceso a la Información Pública y en la Ley General de Protección de Datos Personales en Posesión de Sujetos Obligados. Si por error ha recibido esta comunicación: 1) queda estrictamente prohibido la revelación, retransmisión, difusión, copia, impresión, modificación, alteración en toda o en alguna de sus partes o el uso de la información contenida en el archivo electrónico sea diverso al objeto por el cual se emitió; 2) notifíquelo al remitente; y 3) bórrelo de inmediato y en forma permanente, junto con cualquier copia digital o impresa, así como cualquier archivo anexo al mismo.
+    </p>
+  </div>
+</footer>
+
+<!-- ================================================
+     JAVASCRIPT PRINCIPAL
+     ================================================ -->
+<script>
+// ============================================================
+// CONFIGURACIÓN — CAMBIA ESTA URL AL DESPLEGAR TU APPS SCRIPT
+// ============================================================
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwHbqpwV8OdIEF1vwCTJhvCUU1fRVAk5pEwDX1af-dTGGS6oemwYp1HuqG05tQ8DNu6_Q/exec';
+
+// Fecha límite de entrega en tiempo (1 julio 2026)
+const FECHA_LIMITE = new Date('2026-07-01T23:59:59');
+
+// Catálogo de planteles para el dashboard
+const PLANTELES = [
+  '01 La Forestal','02 Lerdo','03 Fco. I. Madero','04 Gregorio A. García',
+  '05 Bermejillo','06 Peñón Blanco','07 Villa Ocampo','08 Nazas','09 Lomas',
+  '10 Santiago Papasquiaro','11 Tepehuanes','12 Nuevo Ideal','13 Tamazula',
+  '14 San Juan De Guadalupe','15 San Miguel De Cruces','16 Tayoltita','17 Mezquital',
+  '18 Antonio Amaro','19 Santa Clara','20 Guadalupe Victoria','21 Huazamota',
+  '22 Santa Ma. Del Oro','23 Coneto de Comonfort','24 Simón Bolívar',
+  '27 Vicente Guerrero','28 El Salto','29 Canatlán','30 El Durazno',
+  '31 La Ciudad','32 Juana Villalobos','33 Pino Suárez','34 Villas Del Guadiana',
+  '35 Gómez Palacio','98 Mapimí'
+];
+
+// Catálogo de documentos
+const DOCUMENTOS_CATALOGO = [
+  'Reporte del comité PAEC',
+  'Planeación del PEC (Proyecto Escolar Comunitario)',
+  'Diagnóstico Integral',
+  'Estrategias Colegiadas del Plantel (Minuta por Reunión)',
+  'Indicadores de Asistencia a la Academia del Plantel (Minutas de Reunión)',
+  'Reporte de cumplimiento Docente por Parcial por Turno (MONITOREO)'
+];
+
+// Archivos seleccionados por el usuario
+let archivosSeleccionados = [];
+
+// ============================================================
+// INICIALIZACIÓN
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+  actualizarReloj();
+  setInterval(actualizarReloj, 1000);
+  configurarUploadZone();
+  configurarTabs();
+  configurarDocCheckboxes();
+});
+
+// ============================================================
+// RELOJ Y ESTADO DE TIEMPO
+// ============================================================
+function actualizarReloj() {
+  const ahora = new Date();
+  const enTiempo = ahora <= FECHA_LIMITE;
+
+  document.getElementById('hora-actual').textContent =
+    ahora.toLocaleString('es-MX', { dateStyle: 'medium', timeStyle: 'short' });
+
+  document.getElementById('registro-tipo').textContent =
+    enTiempo ? '✅ EN TIEMPO' : '⚠️ FUERA DE TIEMPO';
+
+  const dot = document.getElementById('deadline-dot');
+  dot.className = 'deadline-dot ' + (enTiempo ? 'dot-green' : 'dot-red');
+
+  const badge = document.getElementById('estado-tiempo-badge');
+  if (enTiempo) {
+    badge.className = 'badge badge-completo';
+    badge.textContent = '✅ Período de entrega en tiempo activo';
+    document.getElementById('deadline-status').innerHTML =
+      '<span style="color:#4ADE80;font-size:11px;">Envío en tiempo activo</span>';
+  } else {
+    badge.className = 'badge badge-pendiente';
+    badge.textContent = '⚠️ Fuera del período en tiempo';
+    document.getElementById('deadline-status').innerHTML =
+      '<span style="color:#F87171;font-size:11px;">Período vencido — se registrará fuera de tiempo</span>';
+  }
+}
+
+// ============================================================
+// TABS
+// ============================================================
+function configurarTabs() {
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+}
+
+// ============================================================
+// CHECKBOXES DE DOCUMENTOS (resalte visual)
+// ============================================================
+function configurarDocCheckboxes() {
+  document.querySelectorAll('.doc-item input[type="checkbox"]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      cb.closest('.doc-item').classList.toggle('selected', cb.checked);
+    });
+  });
+}
+
+// ============================================================
+// ZONA DE CARGA DE ARCHIVOS
+// ============================================================
+function configurarUploadZone() {
+  const zone = document.getElementById('upload-zone');
+  const input = document.getElementById('file-input');
+
+  zone.addEventListener('dragover', e => {
+    e.preventDefault();
+    zone.classList.add('drag-over');
+  });
+  zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+  zone.addEventListener('drop', e => {
+    e.preventDefault();
+    zone.classList.remove('drag-over');
+    agregarArchivos(Array.from(e.dataTransfer.files));
+  });
+
+  input.addEventListener('change', () => {
+    agregarArchivos(Array.from(input.files));
+    input.value = ''; // Reset para permitir re-selección del mismo archivo
+  });
+}
+
+function agregarArchivos(nuevos) {
+  nuevos.forEach(f => {
+    // Evitar duplicados por nombre
+    if (!archivosSeleccionados.find(a => a.name === f.name && a.size === f.size)) {
+      archivosSeleccionados.push(f);
+    }
+  });
+  renderizarArchivos();
+}
+
+function eliminarArchivo(idx) {
+  archivosSeleccionados.splice(idx, 1);
+  renderizarArchivos();
+}
+
+function renderizarArchivos() {
+  const lista = document.getElementById('files-list');
+  if (archivosSeleccionados.length === 0) { lista.innerHTML = ''; return; }
+
+  lista.innerHTML = archivosSeleccionados.map((f, i) => `
+    <div class="file-item">
+      <span class="file-icon">${iconoArchivo(f.name)}</span>
+      <span class="file-name" title="${f.name}">${f.name}</span>
+      <span class="file-size">${formatBytes(f.size)}</span>
+      <button class="file-remove" onclick="eliminarArchivo(${i})" title="Quitar archivo">✕</button>
+    </div>
+  `).join('');
+}
+
+function iconoArchivo(nombre) {
+  const ext = nombre.split('.').pop().toLowerCase();
+  const iconos = { pdf: '📄', xlsx: '📊', xls: '📊', doc: '📝', docx: '📝',
+                   zip: '🗜️', jpg: '🖼️', jpeg: '🖼️', png: '🖼️', gif: '🖼️' };
+  return iconos[ext] || '📎';
+}
+
+function formatBytes(b) {
+  if (b < 1024) return b + ' B';
+  if (b < 1048576) return (b/1024).toFixed(1) + ' KB';
+  return (b/1048576).toFixed(1) + ' MB';
+}
+
+// ============================================================
+// ENVÍO DEL FORMULARIO
+// ============================================================
+async function enviarFormulario() {
+  // Validación de campos requeridos
+  const plantel     = document.getElementById('plantel').value;
+  const turno       = document.getElementById('turno').value;
+  const semestre    = document.getElementById('semestre').value;
+  const responsable = document.getElementById('responsable').value.trim();
+  const correo      = document.getElementById('correo').value.trim();
+  const documentosChk = Array.from(document.querySelectorAll('input[name="documentos"]:checked')).map(c => c.value);
+  const observaciones = document.getElementById('observaciones').value.trim();
+
+  if (!plantel || !turno || !semestre || !responsable || !correo) {
+    mostrarStatus('error', '⚠️ Por favor completa todos los campos obligatorios (marcados con *).');
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) {
+    mostrarStatus('error', '⚠️ El correo electrónico no tiene un formato válido.');
+    return;
+  }
+  if (documentosChk.length === 0) {
+    mostrarStatus('error', '⚠️ Selecciona al menos un documento que estás reportando.');
+    return;
+  }
+  if (archivosSeleccionados.length === 0) {
+    mostrarStatus('error', '⚠️ Debes adjuntar al menos un archivo.');
+    return;
+  }
+
+  // Estado de envío
+  const btn = document.getElementById('btn-submit');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Enviando documentación...';
+  mostrarStatus('loading', '⏳ Subiendo archivos a Google Drive y registrando en el sistema...');
+
+  try {
+    // Convertir archivos a Base64 para envío via Apps Script
+    const archivosB64 = await Promise.all(archivosSeleccionados.map(f => fileToBase64(f)));
+
+    const payload = {
+      accion: 'registrarEntrega',
+      plantel,
+      turno,
+      semestre,
+      responsable,
+      correo,
+      documentos: documentosChk.join(' | '),
+      observaciones,
+      archivos: archivosB64.map((b64, i) => ({
+        nombre: archivosSeleccionados[i].name,
+        tipo:   archivosSeleccionados[i].type || 'application/octet-stream',
+        datos:  b64
+      })),
+      enTiempo: new Date() <= FECHA_LIMITE ? 'En tiempo' : 'Fuera de tiempo',
+      timestamp: new Date().toISOString()
+    };
+
+    // Llamada a Apps Script vía fetch (POST con JSONP workaround)
+    const respuesta = await llamarAppsScript(payload);
+
+    if (respuesta.exito) {
+      mostrarModal('✅', '¡Envío registrado exitosamente!',
+        `Tu documentación fue recibida y registrada con el ID: <strong>${respuesta.id}</strong>.<br><br>
+        Plantel: <strong>${plantel}</strong><br>
+        Documentos: ${documentosChk.join(', ')}<br>
+        Archivos: ${archivosSeleccionados.length} archivo(s) guardados en Drive.<br><br>
+        Guarda este ID como comprobante.`);
+      limpiarFormulario();
+    } else {
+      throw new Error(respuesta.mensaje || 'Error desconocido en el servidor.');
+    }
+
+  } catch (err) {
+    mostrarStatus('error', `❌ Error al enviar: ${err.message}. Intenta de nuevo o contacta a soporte.`);
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = 'Enviar documentación al Departamento de Planeación';
+  }
+}
+
+// ============================================================
+// LLAMADA A APPS SCRIPT (JSONP para evitar CORS)
+// ============================================================
+function llamarAppsScript(payload) {
+  return new Promise((resolve, reject) => {
+    const cbName = 'cb_' + Date.now();
+    window[cbName] = (data) => {
+      delete window[cbName];
+      document.head.removeChild(script);
+      resolve(data);
+    };
+
+    const encodedPayload = encodeURIComponent(JSON.stringify(payload));
+    const script = document.createElement('script');
+    script.src = `${APPS_SCRIPT_URL}?callback=${cbName}&payload=${encodedPayload}`;
+    script.onerror = () => {
+      delete window[cbName];
+      reject(new Error('No se pudo conectar con el servidor. Verifica la URL del Apps Script.'));
+    };
+    setTimeout(() => {
+      if (window[cbName]) {
+        delete window[cbName];
+        reject(new Error('Tiempo de espera agotado. Verifica tu conexión e intenta de nuevo.'));
+      }
+    }, 45000); // 45s timeout para archivos grandes
+    document.head.appendChild(script);
+  });
+}
+
+// ============================================================
+// UTILIDADES
+// ============================================================
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result.split(',')[1]);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function mostrarStatus(tipo, msg) {
+  const el = document.getElementById('status-msg');
+  el.className = 'status-msg ' + tipo;
+  el.innerHTML = msg;
+}
+
+function mostrarModal(icon, titulo, cuerpo) {
+  document.getElementById('modal-icon').textContent = icon;
+  document.getElementById('modal-title').textContent = titulo;
+  document.getElementById('modal-body').innerHTML = cuerpo;
+  document.getElementById('modal-overlay').classList.add('open');
+}
+
+function cerrarModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+}
+
+function nuevoEnvio() {
+  cerrarModal();
+  limpiarFormulario();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function limpiarFormulario() {
+  document.getElementById('plantel').value = '';
+  document.getElementById('turno').value = '';
+  document.getElementById('semestre').value = '';
+  document.getElementById('responsable').value = '';
+  document.getElementById('correo').value = '';
+  document.getElementById('observaciones').value = '';
+  document.querySelectorAll('input[name="documentos"]').forEach(cb => {
+    cb.checked = false;
+    cb.closest('.doc-item').classList.remove('selected');
+  });
+  archivosSeleccionados = [];
+  renderizarArchivos();
+  document.getElementById('status-msg').className = 'status-msg';
+}
+
+// ============================================================
+// DASHBOARD — Carga de datos desde Apps Script
+// ============================================================
+async function cargarDashboard() {
+  const tbody = document.getElementById('tabla-body');
+  tbody.innerHTML = '<tr><td colspan="10" class="text-center text-small" style="padding:32px;">⏳ Cargando datos del sistema...</td></tr>';
+
+  try {
+    const datos = await obtenerDatos();
+    renderizarDashboard(datos);
+  } catch (e) {
+    tbody.innerHTML = `<tr><td colspan="10" class="text-center text-small" style="padding:32px;color:#991B1B;">❌ Error al cargar datos: ${e.message}</td></tr>`;
+  }
+}
+
+function obtenerDatos() {
+  return new Promise((resolve, reject) => {
+    const cbName = 'dashCb_' + Date.now();
+    window[cbName] = (data) => {
+      delete window[cbName];
+      document.head.removeChild(script);
+      resolve(data);
+    };
+    const script = document.createElement('script');
+    script.src = `${APPS_SCRIPT_URL}?callback=${cbName}&payload=${encodeURIComponent(JSON.stringify({ accion: 'obtenerDashboard' }))}`;
+    script.onerror = () => { delete window[cbName]; reject(new Error('Error de conexión con el servidor.')); };
+    setTimeout(() => { if (window[cbName]) { delete window[cbName]; reject(new Error('Tiempo agotado.')); } }, 30000);
+    document.head.appendChild(script);
+  });
+}
+
+function renderizarDashboard(datos) {
+  // datos.registros: array de objetos con los registros de Sheets
+  const registros = datos.registros || [];
+
+  // Construir mapa plantel → documentos enviados
+  const mapaPlanteles = {};
+  PLANTELES.forEach(p => {
+    mapaPlanteles[p] = {
+      documentos: {},
+      ultimoEnvio: null,
+      tiempoEnvio: null,
+      responsable: null
+    };
+    DOCUMENTOS_CATALOGO.forEach(d => mapaPlanteles[p].documentos[d] = false);
+  });
+
+  let totalEnTiempo = 0;
+  registros.forEach(r => {
+    const key = r.plantel;
+    if (!mapaPlanteles[key]) return;
+    (r.documentos || '').split(' | ').forEach(d => {
+      if (d && mapaPlanteles[key].documentos.hasOwnProperty(d)) {
+        mapaPlanteles[key].documentos[d] = true;
+      }
+    });
+    if (!mapaPlanteles[key].ultimoEnvio || r.fecha > mapaPlanteles[key].ultimoEnvio) {
+      mapaPlanteles[key].ultimoEnvio = r.fecha;
+      mapaPlanteles[key].tiempoEnvio = r.estado;
+      mapaPlanteles[key].responsable = r.responsable;
+    }
+    if (r.estado === 'En tiempo') totalEnTiempo++;
+  });
+
+  // KPIs
+  let conEnvio = 0, sinEnvio = 0, parcial = 0, completo = 0;
+  PLANTELES.forEach(p => {
+    const docs = Object.values(mapaPlanteles[p].documentos);
+    const enviados = docs.filter(Boolean).length;
+    if (enviados === 0) sinEnvio++;
+    else if (enviados === docs.length) { completo++; conEnvio++; }
+    else { parcial++; conEnvio++; }
+  });
+
+  document.getElementById('kpi-total').textContent    = PLANTELES.length;
+  document.getElementById('kpi-completo').textContent = completo;
+  document.getElementById('kpi-parcial').textContent  = parcial;
+  document.getElementById('kpi-sin').textContent      = sinEnvio;
+  document.getElementById('kpi-entiempo').textContent = totalEnTiempo;
+  document.getElementById('kpi-envios').textContent   = registros.length;
+
+  // Barras de progreso por documento
+  const barrasEl = document.getElementById('barras-documentos');
+  const totalP = PLANTELES.length;
+  const abrevs = [
+    ['Reporte del comité PAEC', 'PAEC'],
+    ['Planeación del PEC (Proyecto Escolar Comunitario)', 'PEC'],
+    ['Diagnóstico Integral', 'Diagnóstico'],
+    ['Estrategias Colegiadas del Plantel (Minuta por Reunión)', 'Estrategias'],
+    ['Indicadores de Asistencia a la Academia del Plantel (Minutas de Reunión)', 'Asistencia'],
+    ['Reporte de cumplimiento Docente por Parcial por Turno (MONITOREO)', 'Monitoreo']
+  ];
+
+  barrasEl.innerHTML = abrevs.map(([doc, abr]) => {
+    const count = Object.values(mapaPlanteles).filter(m => m.documentos[doc]).length;
+    const pct = Math.round((count / totalP) * 100);
+    return `
+      <div class="progress-row">
+        <span class="progress-label">${abr}</span>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar pb-tierra" style="width:${pct}%"></div>
+        </div>
+        <span class="progress-count">${count}</span>
+      </div>
+    `;
+  }).join('');
+
+  // Tabla de planteles
+  const tbody = document.getElementById('tabla-body');
+  tbody.innerHTML = PLANTELES.map(p => {
+    const info = mapaPlanteles[p];
+    const docs = Object.values(info.documentos);
+    const enviados = docs.filter(Boolean).length;
+    let badgeEst, estadoKey;
+    if (enviados === 0)           { badgeEst = '<span class="badge badge-pendiente">● Pendiente</span>'; estadoKey = 'pendiente'; }
+    else if (enviados === docs.length) { badgeEst = '<span class="badge badge-completo">● Completo</span>'; estadoKey = 'completo'; }
+    else                          { badgeEst = '<span class="badge badge-parcial">● Parcial</span>'; estadoKey = 'parcial'; }
+
+    const tiempoBadge = info.tiempoEnvio === 'En tiempo'
+      ? '<span class="badge badge-tiempo">En tiempo</span>'
+      : info.tiempoEnvio === 'Fuera de tiempo'
+        ? '<span class="badge badge-fuera">Fuera</span>'
+        : '—';
+
+    const docDots = DOCUMENTOS_CATALOGO.map(d =>
+      `<span class="doc-dot ${info.documentos[d] ? 'si' : 'no'}" title="${d}"></span>`
+    ).join('');
+
+    return `<tr data-estado="${estadoKey}" data-plantel="${p.toLowerCase()}">
+      <td><strong>${p}</strong></td>
+      <td>${badgeEst}</td>
+      <td><span class="doc-dot ${info.documentos[DOCUMENTOS_CATALOGO[0]] ? 'si' : 'no'}"></span></td>
+      <td><span class="doc-dot ${info.documentos[DOCUMENTOS_CATALOGO[1]] ? 'si' : 'no'}"></span></td>
+      <td><span class="doc-dot ${info.documentos[DOCUMENTOS_CATALOGO[2]] ? 'si' : 'no'}"></span></td>
+      <td><span class="doc-dot ${info.documentos[DOCUMENTOS_CATALOGO[3]] ? 'si' : 'no'}"></span></td>
+      <td><span class="doc-dot ${info.documentos[DOCUMENTOS_CATALOGO[4]] ? 'si' : 'no'}"></span></td>
+      <td><span class="doc-dot ${info.documentos[DOCUMENTOS_CATALOGO[5]] ? 'si' : 'no'}"></span></td>
+      <td style="font-size:11px;color:var(--gris-600);">${info.ultimoEnvio || '—'}</td>
+      <td>${tiempoBadge}</td>
+    </tr>`;
+  }).join('');
+
+  _tablaDataOriginal = tbody.innerHTML;
+}
+
+let _tablaDataOriginal = '';
+
+function filtrarTabla() {
+  const estado = document.getElementById('filtro-estado').value;
+  const textoBusq = document.getElementById('filtro-plantel').value.toLowerCase();
+
+  document.querySelectorAll('#tabla-body tr').forEach(tr => {
+    const matchEstado = !estado || tr.dataset.estado === estado;
+    const matchPlantel = !textoBusq || (tr.dataset.plantel || '').includes(textoBusq);
+    tr.style.display = (matchEstado && matchPlantel) ? '' : 'none';
+  });
+}
+
+// ============================================================
+// RESUMEN DE CAPTURA
+// ============================================================
+async function cargarResumen() {
+  const grid = document.getElementById('resumen-grid');
+  grid.innerHTML = '<p class="text-small">⏳ Cargando resumen...</p>';
+
+  try {
+    const datos = await obtenerDatos();
+    renderizarResumen(datos);
+  } catch (e) {
+    grid.innerHTML = `<p class="text-small" style="color:#991B1B;">❌ Error: ${e.message}</p>`;
+  }
+}
+
+function renderizarResumen(datos) {
+  const registros = datos.registros || [];
+  const grid = document.getElementById('resumen-grid');
+
+  // Construir mapa plantel → documentos (igual que dashboard)
+  const mapaPlanteles = {};
+  PLANTELES.forEach(p => {
+    mapaPlanteles[p] = {};
+    DOCUMENTOS_CATALOGO.forEach(d => mapaPlanteles[p][d] = false);
+  });
+
+  let totalEnTiempo = 0;
+  registros.forEach(r => {
+    if (!mapaPlanteles[r.plantel]) return;
+    (r.documentos || '').split(' | ').forEach(d => {
+      if (d && mapaPlanteles[r.plantel].hasOwnProperty(d)) mapaPlanteles[r.plantel][d] = true;
+    });
+    if (r.estado === 'En tiempo') totalEnTiempo++;
+  });
+
+  let sinEnvio = 0, parcial = 0, completo = 0;
+  PLANTELES.forEach(p => {
+    const enviados = Object.values(mapaPlanteles[p]).filter(Boolean).length;
+    if (enviados === 0) sinEnvio++;
+    else if (enviados === DOCUMENTOS_CATALOGO.length) completo++;
+    else parcial++;
+  });
+
+  const docTotales = DOCUMENTOS_CATALOGO.map(d => ({
+    doc: d,
+    total: PLANTELES.filter(p => mapaPlanteles[p][d]).length
+  }));
+
+  grid.innerHTML = `
+    <div class="card">
+      <div class="card-header"><div class="card-icon tierra">🏫</div><h3 class="card-title">Estado de planteles</h3></div>
+      <div class="card-body">
+        <div class="progress-row">
+          <span class="progress-label">Total planteles</span>
+          <div class="progress-bar-wrap"><div class="progress-bar pb-tierra" style="width:100%"></div></div>
+          <span class="progress-count">${PLANTELES.length}</span>
+        </div>
+        <div class="progress-row">
+          <span class="progress-label">Con envío completo</span>
+          <div class="progress-bar-wrap"><div class="progress-bar pb-verde" style="width:${Math.round(completo/PLANTELES.length*100)}%"></div></div>
+          <span class="progress-count">${completo}</span>
+        </div>
+        <div class="progress-row">
+          <span class="progress-label">Envío parcial</span>
+          <div class="progress-bar-wrap"><div class="progress-bar" style="background:var(--amarillo);width:${Math.round(parcial/PLANTELES.length*100)}%"></div></div>
+          <span class="progress-count">${parcial}</span>
+        </div>
+        <div class="progress-row">
+          <span class="progress-label">Sin envío</span>
+          <div class="progress-bar-wrap"><div class="progress-bar" style="background:var(--rojo);width:${Math.round(sinEnvio/PLANTELES.length*100)}%"></div></div>
+          <span class="progress-count">${sinEnvio}</span>
+        </div>
+        <div class="progress-row">
+          <span class="progress-label">Enviados en tiempo</span>
+          <div class="progress-bar-wrap"><div class="progress-bar pb-azul" style="width:${Math.round(totalEnTiempo/Math.max(registros.length,1)*100)}%"></div></div>
+          <span class="progress-count">${totalEnTiempo}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon azul">📄</div><h3 class="card-title">Total por documento</h3></div>
+      <div class="card-body">
+        ${docTotales.map(({doc, total}) => `
+          <div class="progress-row">
+            <span class="progress-label" style="font-size:11px;line-height:1.3;">${doc.substring(0,30)}${doc.length>30?'…':''}</span>
+            <div class="progress-bar-wrap"><div class="progress-bar pb-tierra" style="width:${Math.round(total/PLANTELES.length*100)}%"></div></div>
+            <span class="progress-count">${total}</span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon verde">📋</div><h3 class="card-title">Últimos 5 registros</h3></div>
+      <div class="card-body">
+        ${registros.slice(-5).reverse().map(r => `
+          <div class="info-item">
+            <span class="info-emoji">📌</span>
+            <div>
+              <div class="info-text-title">${r.plantel} — ${r.turno}</div>
+              <div class="info-text-body">${r.documentos}<br><em>${r.fecha} · ${r.responsable}</em></div>
+            </div>
+          </div>
+        `).join('')}
+        ${registros.length === 0 ? '<p class="text-small">Sin registros aún.</p>' : ''}
+      </div>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
